@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Unfollow Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .start { background: #1db954; }
+    .done { background: #ff4444; }
+    .info {
+      margin-top: 20px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Instagram Unfollow Helper</h2>
+
+  <p>Tap manually in Instagram.<br>Use this app to stay safe.</p>
+
+  <button class="start" onclick="start()">START</button>
+  <button class="done" onclick="done()">DONE</button>
+
+  <div class="info" id="info">
+    Unfollowed: 0<br>
+    Status: Waiting
+  </div>
+
+  <script>
+    let count = 0;
+    let cooldown = false;
+
+    function start() {
+      document.getElementById("info").innerHTML =
+        `Unfollowed: ${count}<br>Status: Go to Instagram and unfollow`;
+    }
+
+    function done() {
+      if (cooldown) return;
+
+      count++;
+      cooldown = true;
+
+      document.getElementById("info").innerHTML =
+        `Unfollowed: ${count}<br>Status: Wait 3 seconds`;
+
+      setTimeout(() => {
+        cooldown = false;
+        document.getElementById("info").innerHTML =
+          `Unfollowed: ${count}<br>Status: Ready for next`;
+      }, 3000); // 3 seconds delay
+    }
+  </script>
+
+</body>
+</html>
